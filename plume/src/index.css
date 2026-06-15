@@ -1,0 +1,386 @@
+/* ─── Tokens ─────────────────────────────────────────────────────────────── */
+:root {
+  --cream:      #f5f2ec;
+  --cream-dark: #ece8df;
+  --ink:        #1e1c1a;
+  --ink-muted:  #6b6560;
+  --rule:       #d4cfc7;
+  --accent:     #b5541e;   /* terracotta */
+  --accent-dk:  #923f14;
+  --danger:     #8b2c2c;
+  --danger-dk:  #6e1f1f;
+  --green:      #3a6b45;
+  --red:        #8b2c2c;
+  --amber:      #8a6200;
+
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans:  'IBM Plex Sans', system-ui, sans-serif;
+
+  --radius: 3px;
+  --max-w:  680px;
+}
+
+/* ─── Reset / Base ───────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+code {
+  font-family: 'IBM Plex Mono', 'Fira Code', monospace;
+  font-size: 0.85em;
+  background: var(--cream-dark);
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius);
+  word-break: break-all;
+}
+
+/* ─── Layout ─────────────────────────────────────────────────────────────── */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+/* ─── Wallet Bar ─────────────────────────────────────────────────────────── */
+.wallet-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.5rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--cream);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.wallet-bar__brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.brand-serif {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.brand-sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wallet-bar__right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.wallet-bar__error {
+  font-size: 0.8rem;
+  color: var(--red);
+  max-width: 260px;
+}
+
+.wallet-bar__connected {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.wallet-bar__address {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  border: 1px solid var(--rule);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius);
+}
+
+/* ─── Buttons ────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: var(--radius);
+  padding: 0.5rem 1.1rem;
+  border: 1px solid transparent;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+  line-height: 1.4;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.btn--primary:not(:disabled):hover {
+  background: var(--accent-dk);
+  border-color: var(--accent-dk);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink-muted);
+  border-color: var(--rule);
+}
+.btn--ghost:not(:disabled):hover {
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}
+
+.btn--danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.btn--danger:not(:disabled):hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn--sm {
+  font-size: 0.78rem;
+  padding: 0.3rem 0.75rem;
+}
+
+/* ─── Tab Nav ────────────────────────────────────────────────────────────── */
+.tab-nav {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 2rem;
+}
+
+.tab-nav__item {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.65rem 1.1rem;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition: color 0.12s, border-color 0.12s;
+}
+
+.tab-nav__item:hover {
+  color: var(--ink);
+}
+
+.tab-nav__item--active {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+/* ─── Card ───────────────────────────────────────────────────────────────── */
+.card {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.75rem;
+  background: #fff;
+}
+
+.card__title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.card__sub {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-bottom: 1.5rem;
+  line-height: 1.55;
+}
+
+/* ─── Identity Status ────────────────────────────────────────────────────── */
+.identity-status {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin: 1.25rem 0;
+  padding: 0.75rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.identity-status__row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.identity-status__label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+  width: 110px;
+  flex-shrink: 0;
+}
+
+/* ─── Tags (status labels) ───────────────────────────────────────────────── */
+.tag {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tag--valid   { color: var(--green);    text-decoration-color: var(--green); }
+.tag--revoked { color: var(--red);      text-decoration-color: var(--red); }
+.tag--none    { color: var(--ink-muted); text-decoration: none; }
+
+/* ─── Form fields ────────────────────────────────────────────────────────── */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.field-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.field-input {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.875rem;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.75rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.12s;
+}
+
+.field-input:focus {
+  border-color: var(--accent);
+}
+
+.field-input::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.6;
+}
+
+/* ─── Action group ───────────────────────────────────────────────────────── */
+.action-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+/* ─── Tx Status ──────────────────────────────────────────────────────────── */
+.tx-status {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  padding: 0.45rem 0.75rem;
+  border-left: 2px solid;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.tx-status--pending {
+  border-color: var(--amber);
+  background: #fdf6e3;
+  color: var(--amber);
+}
+
+.tx-status--success {
+  border-color: var(--green);
+  background: #edf5f0;
+  color: var(--green);
+}
+
+.tx-status--error {
+  border-color: var(--red);
+  background: #fdf0f0;
+  color: var(--red);
+}
+
+.tx-status__label {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+
+.tx-status__msg {
+  color: inherit;
+  opacity: 0.85;
+}
+
+/* ─── Verify result ──────────────────────────────────────────────────────── */
+.verify-result {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.verify-result__label {
+  color: var(--ink-muted);
+}
+
+.verify-result__status {
+  margin-left: 0.25rem;
+}
+
+/* ─── Misc ───────────────────────────────────────────────────────────────── */
+.muted {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+/* ─── Footer ─────────────────────────────────────────────────────────────── */
+.footer {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  padding: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
